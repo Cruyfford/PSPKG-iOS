@@ -1,0 +1,27 @@
+name: PSPKG
+options:
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  PSPKG:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+        excludes: [Resources]
+      - path: App/Resources
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.cruyfford.pspkg.ios
+        SWIFT_VERSION: "5.0"
+        MARKETING_VERSION: "1.1.21"
+        CURRENT_PROJECT_VERSION: "1"
+    info:
+      path: Generated/Info.plist
+      properties:
+        CFBundleDisplayName: PSPKG
+        UILaunchScreen: {}
+        UIAppFonts: [Tajawal-Regular.ttf, Tajawal-Bold.ttf]
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true

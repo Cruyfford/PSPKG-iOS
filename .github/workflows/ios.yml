@@ -1,0 +1,27 @@
+name: Build iOS
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - name: Build for iPhone
+        run: |
+          xcodebuild -project PSPKG.xcodeproj -scheme PSPKG -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO build
+      - name: Package unsigned IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/PSPKG.app Payload/
+          zip -qr PSPKG-unsigned.ipa Payload
+          unzip -tq PSPKG-unsigned.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PSPKG-iOS-unsigned
+          path: PSPKG-unsigned.ipa
